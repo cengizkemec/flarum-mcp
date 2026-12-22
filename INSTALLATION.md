@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Flarum 2.0.x
+- Flarum 2.1.x
 - PHP 8.3+
 - A database supported by Flarum (MySQL, MariaDB, PostgreSQL or SQLite)
 - Composer 2

@@ -29,22 +29,28 @@ return [
     (new Extend\ServiceProvider())->register(ServiceProvider::class),
     new Extend\Locales(__DIR__.'/locale'),
 
-    (new Extend\Csrf())
-        ->exemptRoute('cengizkemec-mcp.mcp.post')
-        ->exemptRoute('cengizkemec-mcp.mcp.get')
-        ->exemptRoute('cengizkemec-mcp.mcp.delete'),
+    // Flarum 2.1 bundles its own MCP server on /mcp. Skip this extension's
+    // /mcp transport while that core extension is enabled so the two do not
+    // register competing routes for the same method and path.
+    (new Extend\Conditional())
+        ->whenExtensionDisabled('flarum-mcp', fn () => [
+            (new Extend\Csrf())
+                ->exemptRoute('cengizkemec-mcp.mcp.post')
+                ->exemptRoute('cengizkemec-mcp.mcp.get')
+                ->exemptRoute('cengizkemec-mcp.mcp.delete'),
 
-    (new Extend\Middleware('forum'))
-        ->insertBefore(ParseJsonBody::class, CaptureRawMcpBody::class),
+            (new Extend\Middleware('forum'))
+                ->insertBefore(ParseJsonBody::class, CaptureRawMcpBody::class),
+
+            (new Extend\Routes('forum'))
+                ->post('/mcp', 'cengizkemec-mcp.mcp.post', McpController::class)
+                ->get('/mcp', 'cengizkemec-mcp.mcp.get', McpController::class)
+                ->delete('/mcp', 'cengizkemec-mcp.mcp.delete', McpController::class),
+        ]),
 
     (new Extend\Frontend('admin'))
         ->js(__DIR__.'/js/dist/admin.js')
         ->css(__DIR__.'/less/admin.less'),
-
-    (new Extend\Routes('forum'))
-        ->post('/mcp', 'cengizkemec-mcp.mcp.post', McpController::class)
-        ->get('/mcp', 'cengizkemec-mcp.mcp.get', McpController::class)
-        ->delete('/mcp', 'cengizkemec-mcp.mcp.delete', McpController::class),
 
     (new Extend\Routes('api'))
         ->get('/mcp/overview', 'cengizkemec-mcp.admin.overview', OverviewController::class)

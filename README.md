@@ -1,6 +1,6 @@
 # Flarum MCP
 
-**Universal Model Context Protocol server and AI integration platform for Flarum 2.0.**
+**Universal Model Context Protocol server and AI integration platform for Flarum 2.1.**
 
 Flarum MCP turns a Flarum community into a secure, permission-scoped MCP server.
 AI clients can search discussions, read and write content, use reusable prompts,
@@ -8,7 +8,7 @@ discover Skills, and call capabilities registered by other Flarum extensions —
 without bypassing Flarum's users, groups or policies.
 
 - **Package:** `cengizkemec/flarum-mcp`
-- **Platform:** Flarum 2.0 (PHP 8.3+)
+- **Platform:** Flarum 2.1 (PHP 8.3+)
 - **Protocol:** MCP Streamable HTTP with JSON-RPC 2.0
 - **Endpoint:** `https://your-forum.example/mcp`
 - **License:** MIT
@@ -45,11 +45,16 @@ without bypassing Flarum's users, groups or policies.
 
 ## Requirements
 
-- Flarum 2.0.x
+- Flarum 2.1.x
 - PHP 8.3 or newer
 - MySQL/MariaDB, PostgreSQL or SQLite (whatever the forum uses)
 - PHP extensions: `json`, `mbstring`, `openssl`, `pdo`
 - Optional: `curl` for remote Skill installation, `zip` for ZIP Skill uploads
+
+> **Flarum 2.1 bundled MCP:** Flarum 2.1 ships its own `flarum/mcp` extension on
+> `/mcp`. Keep that extension disabled while using `cengizkemec/flarum-mcp`;
+> when `flarum-mcp` is enabled, this extension skips its own `/mcp` routes so
+> the two servers do not collide.
 
 ## Installation
 

@@ -74,6 +74,16 @@ class ServiceProvider extends AbstractServiceProvider
                 return;
             }
 
+            // The bundled Flarum 2.1 MCP extension owns /mcp when enabled.
+            try {
+                if ($container->make(\Flarum\Extension\ExtensionManager::class)->isEnabled('flarum-mcp')) {
+                    return;
+                }
+            } catch (\Throwable $e) {
+                // During early boot the extension manager may not be ready;
+                // the CONNECT route is registered either way.
+            }
+
             /** @var RouteHandlerFactory $factory */
             $factory = $container->make(RouteHandlerFactory::class);
 

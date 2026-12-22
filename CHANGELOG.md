@@ -5,6 +5,22 @@ All notable changes to Flarum MCP are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-22
+
+### Changed
+
+- Added Flarum 2.1 support and bumped `flarum/core` to `^2.1.0`.
+- Updated the admin UI to `app.confirm()` for delete confirmations.
+- Updated the frontend toolchain to `flarum-webpack-config` 3.1 and TypeScript 5.9.
+- Updated the test suite to `flarum/testing` 2.1.
+
+### Compatibility
+
+- Flarum 2.1 bundles an official `flarum/mcp` extension on `/mcp`. If that
+  extension is enabled, this extension now skips its own `/mcp` routes and
+  middleware instead of registering conflicting routes. Keep `flarum-mcp`
+  disabled to use this extension's endpoint.
+
 ## [1.0.0] - 2026-11-15
 
 ### Added

@@ -34,7 +34,7 @@ export default class McpPage extends ExtensionPage {
     preview: { title: string; content: string } | null = null;
     data: any = {};
     form: any = {};
-    settingsForm: Partial<Settings> = {};
+    settingsValues: Partial<Settings> = {};
     auditFilters: any = {};
 
     oninit(vnode: Mithril.Vnode<any, this>): void {
@@ -182,7 +182,7 @@ export default class McpPage extends ExtensionPage {
                 case 'settings':
                     this.data.settings = await this.request<any>('GET', '/mcp/settings');
                     this.data.profiles = await this.request<any>('GET', '/mcp/profiles');
-                    this.settingsForm = { ...this.data.settings.settings };
+                    this.settingsValues = { ...this.data.settings.settings };
                     break;
             }
         } catch (error: any) {
@@ -453,7 +453,10 @@ export default class McpPage extends ExtensionPage {
                                         </Button>
                                         <Button
                                             className="Button Button--link"
-                                            onclick={() => confirm(this.ts('connections.confirm_delete')) && this.act('DELETE', '/mcp/connections/' + connection.id)}
+                                            onclick={async () => {
+                                                if (!(await app.confirm({ message: this.ts('connections.confirm_delete'), danger: true }))) return;
+                                                this.act('DELETE', '/mcp/connections/' + connection.id);
+                                            }}
                                         >
                                             {this.t('common.delete')}
                                         </Button>
@@ -572,7 +575,10 @@ export default class McpPage extends ExtensionPage {
                                                 </Button>
                                                 <Button
                                                     className="Button Button--link"
-                                                    onclick={() => confirm(this.ts('profiles.confirm_delete')) && this.act('DELETE', '/mcp/profiles/' + profile.id)}
+                                                    onclick={async () => {
+                                                        if (!(await app.confirm({ message: this.ts('profiles.confirm_delete'), danger: true }))) return;
+                                                        this.act('DELETE', '/mcp/profiles/' + profile.id);
+                                                    }}
                                                 >
                                                     {this.t('common.delete')}
                                                 </Button>
@@ -706,7 +712,10 @@ export default class McpPage extends ExtensionPage {
                                         {!skill.isBuiltin && (
                                             <Button
                                                 className="Button Button--link"
-                                                onclick={() => confirm(this.ts('skills.confirm_delete')) && this.act('DELETE', '/mcp/skills/' + skill.id)}
+                                                onclick={async () => {
+                                                    if (!(await app.confirm({ message: this.ts('skills.confirm_delete'), danger: true }))) return;
+                                                    this.act('DELETE', '/mcp/skills/' + skill.id);
+                                                }}
                                             >
                                                 {this.t('common.delete')}
                                             </Button>
@@ -818,7 +827,10 @@ export default class McpPage extends ExtensionPage {
                                         {!prompt.builtin && (
                                             <Button
                                                 className="Button Button--link"
-                                                onclick={() => confirm(this.ts('prompts.confirm_delete')) && this.act('DELETE', '/mcp/prompts/' + (prompt as any).id)}
+                                                onclick={async () => {
+                                                    if (!(await app.confirm({ message: this.ts('prompts.confirm_delete'), danger: true }))) return;
+                                                    this.act('DELETE', '/mcp/prompts/' + (prompt as any).id);
+                                                }}
                                             >
                                                 {this.t('common.delete')}
                                             </Button>
@@ -963,7 +975,7 @@ export default class McpPage extends ExtensionPage {
             return <Placeholder text={this.t('messages.no_data')} />;
         }
 
-        const form = this.settingsForm;
+        const form = this.settingsValues;
         const profiles: Profile[] = this.data.profiles?.profiles || [];
         const rateLimits = form.defaultRateLimits || { minute: 60, hour: 1000, day: 10000 };
 

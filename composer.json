@@ -1,6 +1,6 @@
 {
     "name": "cengizkemec/flarum-mcp",
-    "description": "Universal Model Context Protocol server and AI integration platform for Flarum 2.0.",
+    "description": "Universal Model Context Protocol server and AI integration platform for Flarum 2.1.",
     "keywords": [
         "flarum",
         "mcp",
@@ -25,11 +25,11 @@
     "require": {
         "php": "^8.3",
         "ext-mbstring": "*",
-        "flarum/core": "^2.0",
+        "flarum/core": "^2.1.0",
         "mcp/sdk": "^0.10"
     },
     "require-dev": {
-        "flarum/testing": "^2.0",
+        "flarum/testing": "^2.1.0",
         "phpunit/phpunit": "^12.5"
     },
     "suggest": {
